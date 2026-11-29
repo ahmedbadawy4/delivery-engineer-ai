@@ -1,0 +1,6 @@
+tests
+charts
+scripts
+.gitlab-ci.yml
+__pycache__
+.pytest_cache

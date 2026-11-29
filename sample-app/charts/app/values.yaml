@@ -1,0 +1,19 @@
+replicaCount: 1
+
+image:
+  repository: registry.example.com/team/app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Shown by the service at /, so a deploy to each environment can be told apart.
+appEnv: local
+
+service:
+  port: 80
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
