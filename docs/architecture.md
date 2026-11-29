@@ -21,7 +21,7 @@ flowchart TB
 
     slack["Slack"]
 
-    subgraph agent["chat-to-deploy agent: one small service"]
+    subgraph agent["chatops-delivery-agent agent: one small service"]
         direction LR
         http["HTTP endpoints<br/>verify the sender,<br/>answer at once"]
         flow["Workflow<br/>the code decides<br/>every step"]
@@ -66,13 +66,13 @@ flowchart TB
 
 | Part | What it does | Code |
 | --- | --- | --- |
-| HTTP endpoints | Verify the Slack signature or the GitLab secret, drop repeated deliveries, answer 200 at once and hand the work to a background task | `src/chat_to_deploy/server.py`, `security.py` |
+| HTTP endpoints | Verify the Slack signature or the GitLab secret, drop repeated deliveries, answer 200 at once and hand the work to a background task | `src/delivery_agent/server.py`, `security.py` |
 | Workflow | The state machine. Every step is code. The model is asked only for text and for a tool call | `workflow.py` |
 | Change guard | Checks what the model proposes before anything is committed: protected paths, path rules, number and size of files, create or update against what exists | `guard.py` |
 | Model adapter | One interface, two implementations: Amazon Bedrock Converse and a scripted model that replays recorded replies | `model.py` |
 | State | One record per Slack thread: ticket, branch, merge request, merged commits, attempts, environments reached | `store.py` |
 | Clients | Small clients for the Slack, Jira and GitLab APIs, with retries on 429 and, for reads, on 5xx | `clients/` |
-| Fakes | Stand-ins for Slack, Jira and GitLab used by the tests, so a whole story runs on one machine | `src/chat_to_deploy_fakes/` |
+| Fakes | Stand-ins for Slack, Jira and GitLab used by the tests, so a whole story runs on one machine | `src/delivery_agent_fakes/` |
 | Target project | The example project the agent writes to: a small service, a Helm chart and a `.gitlab-ci.yml` | `sample-app/` |
 
 ## 2. One request, start to finish

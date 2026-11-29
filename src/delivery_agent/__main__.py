@@ -25,7 +25,7 @@ def main(argv: list[str] | None = None) -> int:
         print("settings complete")
         return 0
     if command != "serve":
-        print("usage: chat-to-deploy [serve|check-config]", file=sys.stderr)
+        print("usage: delivery-agent [serve|check-config]", file=sys.stderr)
         return 2
     if problems:
         print("\n".join(problems), file=sys.stderr)

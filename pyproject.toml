@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "chat-to-deploy"
+name = "chatops-delivery-agent"
 version = "0.1.0"
 description = "Reference agent that turns a chat request into a Jira ticket, a GitLab merge request and a pipeline deploy"
 readme = "README.md"
@@ -22,7 +22,7 @@ bedrock = ["boto3>=1.35"]
 dev = ["pytest>=8", "pyyaml>=6", "ruff>=0.6"]
 
 [project.scripts]
-chat-to-deploy = "chat_to_deploy.__main__:main"
+delivery-agent = "delivery_agent.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

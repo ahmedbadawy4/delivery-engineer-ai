@@ -1,6 +1,6 @@
 import pytest
 
-from chat_to_deploy.model import (
+from delivery_agent.model import (
     BedrockModel,
     ModelError,
     ScriptedModel,

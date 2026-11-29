@@ -27,7 +27,7 @@ from .model import Model, ModelError, ToolCall, ToolResult, ToolSpec, Turn
 from .store import Request, State, Store
 from .tools import AUTHOR_TOOLS, TRIAGE_TOOLS
 
-log = logging.getLogger("chat_to_deploy")
+log = logging.getLogger("delivery_agent")
 
 LOG_TAIL_CHARS = 6000
 NUDGE = "Reply by calling one of the tools. Plain text is not read."
@@ -311,7 +311,7 @@ class Workflow:
     def _mr_description(self, record: Request, summary: str) -> str:
         return (
             f"{summary}\n\nJira: {self.jira.issue_url(record.jira_key)}\n\n"
-            "---\nOpened by chat-to-deploy from a Slack request. "
+            "---\nOpened by chatops-delivery-agent from a Slack request. "
             "The bot does not merge or deploy this on its own: review the diff and "
             "the pipeline before you merge."
         )

@@ -17,10 +17,10 @@ import httpx
 from starlette.applications import Starlette
 from starlette.types import Receive, Scope, Send
 
-from chat_to_deploy.config import Settings
-from chat_to_deploy.factory import build
-from chat_to_deploy.model import ScriptedModel
-from chat_to_deploy.store import Store
+from delivery_agent.config import Settings
+from delivery_agent.factory import build
+from delivery_agent.model import ScriptedModel
+from delivery_agent.store import Store
 
 from .gitlab import load_seed
 from .world import World, build_world, fake_settings

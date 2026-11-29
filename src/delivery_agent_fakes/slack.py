@@ -14,7 +14,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
-from chat_to_deploy.security import slack_signature
+from delivery_agent.security import slack_signature
 
 BOT_USER = "UBOT"
 Spawn = Callable[[Awaitable[None]], None]

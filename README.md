@@ -1,4 +1,4 @@
-# chat-to-deploy
+# chatops-delivery-agent
 
 **From a chat message to a deployed change, with people at the decisions.**
 
@@ -53,8 +53,8 @@ failed pipeline job. The full architecture, with more diagrams, is in
 
 | Path | What it is |
 | --- | --- |
-| `src/chat_to_deploy/` | The agent: HTTP endpoints, workflow, change guard, model adapter, state, clients for Slack, Jira and GitLab |
-| `src/chat_to_deploy_fakes/` | Stand-ins for Slack, Jira and GitLab, plus recorded model replies for eight stories |
+| `src/delivery_agent/` | The agent: HTTP endpoints, workflow, change guard, model adapter, state, clients for Slack, Jira and GitLab |
+| `src/delivery_agent_fakes/` | Stand-ins for Slack, Jira and GitLab, plus recorded model replies for eight stories |
 | `sample-app/` | The project the agent writes to: a small service, a Helm chart, a deploy script and a `.gitlab-ci.yml` |
 | `tests/` | Unit tests and whole-story tests that run the agent against the fakes |
 | `docs/architecture.md` | The diagrams, who may do what, failure handling, settings |
@@ -94,7 +94,7 @@ Do not start with the code. Start with [docs/todo.md](docs/todo.md): it lists
 the accounts, permissions, secrets, hosting and checks needed, in order. The
 settings the agent reads are listed in
 [docs/architecture.md](docs/architecture.md#7-settings-that-shape-the-flow),
-and `chat-to-deploy check-config` tells you what is missing or unsafe.
+and `delivery-agent check-config` tells you what is missing or unsafe.
 
 ## License
 

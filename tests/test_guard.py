@@ -1,7 +1,7 @@
 import pytest
 
-from chat_to_deploy.config import Settings
-from chat_to_deploy.guard import ChangeRejected, check_changes, is_protected
+from delivery_agent.config import Settings
+from delivery_agent.guard import ChangeRejected, check_changes, is_protected
 
 S = Settings()
 

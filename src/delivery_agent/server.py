@@ -24,7 +24,7 @@ from .security import verify_gitlab_token, verify_slack
 from .store import Store
 from .workflow import Workflow
 
-log = logging.getLogger("chat_to_deploy")
+log = logging.getLogger("delivery_agent")
 
 MAX_BODY_BYTES = 1_000_000
 

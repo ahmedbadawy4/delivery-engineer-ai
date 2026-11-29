@@ -196,7 +196,7 @@ class BedrockModel:
             import boto3
         except ImportError as exc:  # pragma: no cover - depends on the install
             raise ModelError(
-                "boto3 is not installed: pip install 'chat-to-deploy[bedrock]'"
+                "boto3 is not installed: pip install 'chatops-delivery-agent[bedrock]'"
             ) from exc
         return cls(
             boto3.client("bedrock-runtime"),

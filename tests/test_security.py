@@ -1,4 +1,4 @@
-from chat_to_deploy.security import (
+from delivery_agent.security import (
     SLACK_TOLERANCE_SECONDS,
     slack_signature,
     verify_gitlab_token,

@@ -1,6 +1,6 @@
 import pytest
 
-from chat_to_deploy.store import State, Store
+from delivery_agent.store import State, Store
 
 
 @pytest.fixture

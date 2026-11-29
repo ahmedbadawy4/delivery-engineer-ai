@@ -149,7 +149,7 @@ before anyone relies on them.
       system.
 - [ ] If GitLab is self-managed and the agent runs on an internal address, an
       administrator must allow webhooks to the local network.
-- [ ] Run `chat-to-deploy check-config` in the deploy job so a missing or unsafe
+- [ ] Run `delivery-agent check-config` in the deploy job so a missing or unsafe
       setting stops the rollout.
 
 ## 4. Check against the real systems
