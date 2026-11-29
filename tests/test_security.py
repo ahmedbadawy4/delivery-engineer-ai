@@ -1,4 +1,4 @@
-from delivery_agent.security import (
+from delivery_engineer_ai.security import (
     SLACK_TOLERANCE_SECONDS,
     slack_signature,
     verify_gitlab_token,

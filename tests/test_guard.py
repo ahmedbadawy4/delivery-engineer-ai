@@ -1,7 +1,7 @@
 import pytest
 
-from delivery_agent.config import Settings
-from delivery_agent.guard import ChangeRejected, check_changes, is_protected
+from delivery_engineer_ai.config import Settings
+from delivery_engineer_ai.guard import ChangeRejected, check_changes, is_protected
 
 S = Settings()
 

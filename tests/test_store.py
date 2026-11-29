@@ -1,6 +1,6 @@
 import pytest
 
-from delivery_agent.store import State, Store
+from delivery_engineer_ai.store import State, Store
 
 
 @pytest.fixture

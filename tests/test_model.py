@@ -1,6 +1,6 @@
 import pytest
 
-from delivery_agent.model import (
+from delivery_engineer_ai.model import (
     BedrockModel,
     ModelError,
     ScriptedModel,

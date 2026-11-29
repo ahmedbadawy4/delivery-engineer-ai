@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 from starlette.applications import Starlette
 
-from delivery_agent.config import Settings
+from delivery_engineer_ai.config import Settings
 
 from .gitlab import GitLabFake
 from .jira import JiraFake

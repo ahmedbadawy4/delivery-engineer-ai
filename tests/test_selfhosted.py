@@ -3,10 +3,10 @@ import json
 import httpx
 import pytest
 
-from delivery_agent.config import Settings
-from delivery_agent.factory import build_model
-from delivery_agent.model import ModelError, ToolCall, ToolResult, ToolSpec, Turn
-from delivery_agent.selfhosted import (
+from delivery_engineer_ai.config import Settings
+from delivery_engineer_ai.factory import build_model
+from delivery_engineer_ai.model import ModelError, ToolCall, ToolResult, ToolSpec, Turn
+from delivery_engineer_ai.selfhosted import (
     OpenAICompatibleModel,
     build_chat_request,
     parse_chat_response,

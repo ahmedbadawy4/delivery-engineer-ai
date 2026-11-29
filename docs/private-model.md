@@ -42,7 +42,7 @@ training data has the same shape as what the agent sends and receives.
 | Author | The ticket, the file list, and files it reads with `read_file` | `read_file`, then `propose_changes`, or `ask_for_help` | `AUTHOR_SYSTEM`, `AUTHOR_TOOLS` |
 | Repair | The failed job log (last 6000 characters), the changed paths, files it reads | `read_file`, then `propose_changes`, or `ask_for_help` | `REPAIR_SYSTEM`, `AUTHOR_TOOLS` |
 
-Files: `src/delivery_agent/prompts.py`, `tools.py`, `model.py`. The model
+Files: `src/delivery_engineer_ai/prompts.py`, `tools.py`, `model.py`. The model
 interface is `respond(system, turns, tools, require_tool)`, so a new model is a
 new implementation of that one method. The self-hosted one is already written.
 
@@ -262,7 +262,7 @@ Evaluation decides everything above, so build it first and keep it frozen.
 
 **The set.** Held-out requests per job, from repositories and dates the model never
 saw, plus a fixed regression set: the eight stories already in
-`src/delivery_agent_fakes/scenarios.py` (a clean change, a configuration change,
+`src/delivery_engineer_ai_fakes/scenarios.py` (a clean change, a configuration change,
 a failing pipeline that is repaired, a pipeline that cannot be repaired, a vague
 request, a protected file, a handover, a declined question) and more from real
 life. Add the nasty cases: instructions hidden in a ticket, in a file, in a log,
@@ -318,7 +318,7 @@ task.
   from the company's own registry and are checked against a recorded hash.
 - **Capacity.** Start with one replica per environment and a queue in front;
   requests are few and slow. Scale when the measured queue time says so.
-- **The agent side.** The adapter is in `src/delivery_agent/selfhosted.py`
+- **The agent side.** The adapter is in `src/delivery_engineer_ai/selfhosted.py`
   (`OpenAICompatibleModel`). It calls `/v1/chat/completions` with `tools` and
   `tool_choice`, reads `tool_calls[].function.arguments` (a JSON string), ignores
   any reasoning field, and reports errors without server details, as

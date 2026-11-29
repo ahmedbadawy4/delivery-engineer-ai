@@ -1,11 +1,11 @@
-# chatops-delivery-agent
+# delivery-engineer-ai
 
-**From a chat message to a deployed change, with people at the decisions.**
+**An AI delivery engineer: from a chat message to a deployed change, with people at the decisions.**
 
-A person writes a request in a Slack thread. An agent turns it into a Jira
-ticket, writes the change as a GitLab merge request, and watches the GitLab
-pipeline. A person reviews and merges. The same pipeline deploys, one
-environment at a time.
+It does the routine delivery work of a junior engineer. A person writes a
+request in a Slack thread. The agent turns it into a Jira ticket, writes the
+change as a GitLab merge request, and watches the GitLab pipeline. A person
+reviews and merges. The same pipeline deploys, one environment at a time.
 
 This repository is an **idea with a working skeleton**, shared for learning and
 study. It records the design, the architecture, the rules that keep it safe, and
@@ -53,8 +53,8 @@ failed pipeline job. The full architecture, with more diagrams, is in
 
 | Path | What it is |
 | --- | --- |
-| `src/delivery_agent/` | The agent: HTTP endpoints, workflow, change guard, model adapter, state, clients for Slack, Jira and GitLab |
-| `src/delivery_agent_fakes/` | Stand-ins for Slack, Jira and GitLab, plus recorded model replies for eight stories |
+| `src/delivery_engineer_ai/` | The agent: HTTP endpoints, workflow, change guard, model adapter, state, clients for Slack, Jira and GitLab |
+| `src/delivery_engineer_ai_fakes/` | Stand-ins for Slack, Jira and GitLab, plus recorded model replies for eight stories |
 | `sample-app/` | The project the agent writes to: a small service, a Helm chart, a deploy script and a `.gitlab-ci.yml` |
 | `tests/` | Unit tests and whole-story tests that run the agent against the fakes |
 | `docs/architecture.md` | The diagrams, who may do what, failure handling, settings |
@@ -100,7 +100,7 @@ company does not want any request text or code to leave its network, the
 open-weight model in place of a hosted one. The
 settings the agent reads are listed in
 [docs/architecture.md](docs/architecture.md#7-settings-that-shape-the-flow),
-and `delivery-agent check-config` tells you what is missing or unsafe.
+and `delivery-engineer-ai check-config` tells you what is missing or unsafe.
 
 ## License
 

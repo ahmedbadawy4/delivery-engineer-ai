@@ -137,7 +137,7 @@ def parse_chat_response(response: dict[str, Any]) -> Turn:
 
 
 class OpenAICompatibleModel:
-    """Calls a self-hosted model server. Implements `delivery_agent.model.Model`."""
+    """Calls a self-hosted model server. Implements the `Model` protocol."""
 
     def __init__(
         self,

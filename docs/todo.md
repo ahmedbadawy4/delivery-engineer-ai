@@ -153,7 +153,7 @@ before anyone relies on them.
       system.
 - [ ] If GitLab is self-managed and the agent runs on an internal address, an
       administrator must allow webhooks to the local network.
-- [ ] Run `delivery-agent check-config` in the deploy job so a missing or unsafe
+- [ ] Run `delivery-engineer-ai check-config` in the deploy job so a missing or unsafe
       setting stops the rollout.
 
 ## 4. Check against the real systems
@@ -266,7 +266,7 @@ The work, in order:
 
 - [ ] Add an edit-style tool to `propose_changes`, with the guard applying it, and
       compare it with whole-file rewrites.
-- [x] The self-hosted model adapter is written (`src/delivery_agent/selfhosted.py`,
+- [x] The self-hosted model adapter is written (`src/delivery_engineer_ai/selfhosted.py`,
       `MODEL_PROVIDER=openai_compatible`). Check it against the real server: tool
       calls come back in the right shape, the forced tool choice works with the
       chosen model, and the reasoning setting in `MODEL_REQUEST_EXTRA` does what

@@ -7,10 +7,10 @@ request branch, so "the pipeline passed" and "the pipeline failed" are real.
 
 import pytest
 
-from delivery_agent.clients.http import ApiError
-from delivery_agent_fakes import scenarios
-from delivery_agent_fakes.harness import environment
-from delivery_agent_fakes.world import APPROVER
+from delivery_engineer_ai.clients.http import ApiError
+from delivery_engineer_ai_fakes import scenarios
+from delivery_engineer_ai_fakes.harness import environment
+from delivery_engineer_ai_fakes.world import APPROVER
 
 pytestmark = pytest.mark.anyio
 
