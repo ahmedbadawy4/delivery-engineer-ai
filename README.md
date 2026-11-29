@@ -59,6 +59,7 @@ failed pipeline job. The full architecture, with more diagrams, is in
 | `tests/` | Unit tests and whole-story tests that run the agent against the fakes |
 | `docs/architecture.md` | The diagrams, who may do what, failure handling, settings |
 | `docs/todo.md` | The work to do to run this in a company's own systems |
+| `docs/private-model.md` | The plan to replace the hosted model with an open-weight model trained and run inside the company: base model choice, data, training, evaluation, serving, rollout |
 
 ## What has been shown, and what has not
 
@@ -91,7 +92,10 @@ python -m venv .venv
 ## Run it for real
 
 Do not start with the code. Start with [docs/todo.md](docs/todo.md): it lists
-the accounts, permissions, secrets, hosting and checks needed, in order. The
+the accounts, permissions, secrets, hosting and checks needed, in order. If the
+company does not want any request text or code to leave its network, the
+[private model plan](docs/private-model.md) describes how to train and serve an
+open-weight model in place of a hosted one. The
 settings the agent reads are listed in
 [docs/architecture.md](docs/architecture.md#7-settings-that-shape-the-flow),
 and `delivery-agent check-config` tells you what is missing or unsafe.

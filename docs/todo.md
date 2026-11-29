@@ -24,6 +24,10 @@ before anyone relies on them.
       file contents and pipeline logs to the model.
 - [ ] Decide the license. The file in this repository is a source-available
       draft. A company running it needs a license it can accept.
+- [ ] Decide where the company's version lives. It belongs in the company's own
+      repository and under the company's own rules. This repository stays the
+      general idea. Before moving any code or text either way, read the
+      employment or services contract for who owns what.
 
 ## 1. Accounts and access
 
@@ -177,6 +181,8 @@ here is new information.
 
 ## 5. Work on the model
 
+(To replace the hosted model with a private one, see section 9.)
+
 - [ ] Replace the scripted replies with a small set of real requests from the
       team, each with the change a person would accept. Run them against the
       real model and look at the results by hand.
@@ -241,7 +247,66 @@ here is new information.
 - [ ] Production stays a person's job. Revisit only if the company wants to
       change that, and then through its normal change-approval process.
 
-## 9. Ideas for later
+## 9. A private model instead of a provider
+
+The full reasoning, the shortlist of base models, the data and training method,
+the evaluation gates and the rollout are in [private-model.md](private-model.md).
+The work, in order:
+
+**Decide**
+
+- [ ] Confirm with security and legal that a provider is not acceptable, or that
+      one in the company's own cloud account is not enough. If either is
+      acceptable, stop here: it costs far less than training.
+- [ ] Get GPUs: at least one 80 GB card for experiments, and the serving plan.
+- [ ] Name the owner, the machine-learning engineer, the platform engineer and the
+      security reviewer.
+
+**Baseline (no training)**
+
+- [ ] Add an edit-style tool to `propose_changes`, with the guard applying it, and
+      compare it with whole-file rewrites.
+- [ ] Write the self-hosted model adapter (OpenAI-compatible endpoint, forced tool
+      choice, no reasoning text in the result) and add its setting to
+      `MODEL_PROVIDER`.
+- [ ] Build the evaluation set and the sandbox that scores a proposal with the
+      guard, lint, tests and chart checks. Freeze the set.
+- [ ] Write down the gates before the first run.
+- [ ] Serve two or three shortlisted models with vLLM and measure each with the
+      current prompts. If one meets the gates, serve it as is and skip training.
+
+**Data**
+
+- [ ] Mine Jira and GitLab history into author, repair and intake examples.
+- [ ] Scrub secrets and personal data. Record sources and approvals.
+- [ ] Split by repository and by time. Remove duplicates.
+- [ ] Have legal confirm which outputs may be used for training (see the provider
+      terms note in private-model.md).
+- [ ] Add checked synthetic examples for declines, questions, protected files and
+      handovers. Keep only those that pass in the sandbox.
+- [ ] Log pilot traces and reviewer outcomes from the first day the agent runs.
+
+**Train**
+
+- [ ] LoRA supervised fine-tuning with loss on assistant turns only. Check the
+      loss mask on one example by eye.
+- [ ] Keep every run reproducible: data version, commit, base revision, seed,
+      report.
+- [ ] Evaluate against the gates and the baseline. Look at failures by hand.
+- [ ] Only if a measured gap remains: reinforcement learning on the sandbox
+      rewards, then preference tuning from reviewer edits.
+
+**Serve and roll out**
+
+- [ ] Serve the tuned model with vLLM in a private network with no outbound access.
+- [ ] Shadow mode against the live model, then one channel with fallback, then
+      primary.
+- [ ] Record the model version in every merge request and Jira comment. Add the
+      kill switch.
+- [ ] Write the model card and keep the approval with the evaluation report.
+- [ ] Watch the measures on live traffic and retrain when they slip.
+
+## 10. Ideas for later
 
 - Several projects behind one channel, with a routing step that picks the
   project from the request.
