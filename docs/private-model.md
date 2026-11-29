@@ -44,7 +44,7 @@ training data has the same shape as what the agent sends and receives.
 
 Files: `src/delivery_agent/prompts.py`, `tools.py`, `model.py`. The model
 interface is `respond(system, turns, tools, require_tool)`, so a new model is a
-new implementation of that one method.
+new implementation of that one method. The self-hosted one is already written.
 
 **A design change to make before training.** `propose_changes` asks for the
 complete new content of every file. That is long for a big file and easy for a
@@ -318,12 +318,18 @@ task.
   from the company's own registry and are checked against a recorded hash.
 - **Capacity.** Start with one replica per environment and a queue in front;
   requests are few and slow. Scale when the measured queue time says so.
-- **The agent side.** Add one new implementation of the `Model` interface that
-  calls `/v1/chat/completions` with `tools` and `tool_choice`, reads
-  `tool_calls[].function.arguments` (a JSON string), ignores any reasoning field,
-  and reports errors the way `BedrockModel` does. Select it with
-  `MODEL_PROVIDER`, with a base URL setting. Keep `BedrockModel` and the scripted
-  model for fallback and tests. This adapter is not written yet.
+- **The agent side.** The adapter is in `src/delivery_agent/selfhosted.py`
+  (`OpenAICompatibleModel`). It calls `/v1/chat/completions` with `tools` and
+  `tool_choice`, reads `tool_calls[].function.arguments` (a JSON string), ignores
+  any reasoning field, and reports errors without server details, as
+  `BedrockModel` does. Select it with `MODEL_PROVIDER=openai_compatible`, a
+  `MODEL_BASE_URL` (including `/v1`), the served `MODEL_ID` and, if the server
+  wants one, `MODEL_API_KEY`. It forces a tool call by default
+  (`MODEL_FORCE_TOOL=false` turns that off). `MODEL_REQUEST_EXTRA` is a JSON
+  object merged into every request, for example
+  `{"chat_template_kwargs": {"enable_thinking": false}, "temperature": 0.2}`.
+  `BedrockModel` and the scripted model stay for fallback and tests. It has only
+  been run against a stand-in server, not a real one.
 
 ## 9. Roll it out
 

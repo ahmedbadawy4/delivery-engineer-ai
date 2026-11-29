@@ -7,10 +7,10 @@ ticket, writes the change as a GitLab merge request, and watches the GitLab
 pipeline. A person reviews and merges. The same pipeline deploys, one
 environment at a time.
 
-This repository is an **idea with a working skeleton**. It records the design,
-the architecture, the rules that keep it safe, and the list of work needed to
-run it in a company. It is not production software and it has not been connected
-to real Slack, Jira, GitLab or a real model.
+This repository is an **idea with a working skeleton**, shared for learning and
+study. It records the design, the architecture, the rules that keep it safe, and
+the list of work needed to run it in a company. It is not production software
+and it has not been connected to real Slack, Jira, GitLab or a real model.
 
 ## The flow
 
@@ -77,7 +77,9 @@ Not shown, because it needs the real systems:
   API shapes, and a few details are listed in the to-do list as things to check)
 - how well a real model writes changes and fixes failures
 - the `.gitlab-ci.yml` and the Helm chart running against a real cluster
-- the Amazon Bedrock adapter, which is written and checked only against a stand-in client, never against the real service
+- the model adapters for Amazon Bedrock and for a self-hosted server (vLLM or any
+  OpenAI-compatible API), which are checked only against stand-ins, never against
+  the real service or a real model
 
 ## Try the tests
 
@@ -102,4 +104,4 @@ and `delivery-agent check-config` tells you what is missing or unsafe.
 
 ## License
 
-Source-available, not open source. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). This is shared as an idea for learning and study.

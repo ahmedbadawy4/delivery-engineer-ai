@@ -22,8 +22,8 @@ before anyone relies on them.
 - [ ] Decide which model provider is allowed to see the company's code, and get
       that agreed with whoever owns data and security rules. The agent sends
       file contents and pipeline logs to the model.
-- [ ] Decide the license. The file in this repository is a source-available
-      draft. A company running it needs a license it can accept.
+- [ ] Check the license. This repository is MIT-licensed, so a company may use
+      it. Confirm that the company's own rules on open-source code allow that.
 - [ ] Decide where the company's version lives. It belongs in the company's own
       repository and under the company's own rules. This repository stays the
       general idea. Before moving any code or text either way, read the
@@ -266,9 +266,11 @@ The work, in order:
 
 - [ ] Add an edit-style tool to `propose_changes`, with the guard applying it, and
       compare it with whole-file rewrites.
-- [ ] Write the self-hosted model adapter (OpenAI-compatible endpoint, forced tool
-      choice, no reasoning text in the result) and add its setting to
-      `MODEL_PROVIDER`.
+- [x] The self-hosted model adapter is written (`src/delivery_agent/selfhosted.py`,
+      `MODEL_PROVIDER=openai_compatible`). Check it against the real server: tool
+      calls come back in the right shape, the forced tool choice works with the
+      chosen model, and the reasoning setting in `MODEL_REQUEST_EXTRA` does what
+      you expect.
 - [ ] Build the evaluation set and the sandbox that scores a proposal with the
       guard, lint, tests and chart checks. Freeze the set.
 - [ ] Write down the gates before the first run.

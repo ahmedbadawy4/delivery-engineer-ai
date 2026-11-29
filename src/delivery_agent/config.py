@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -11,6 +12,13 @@ def _csv(value: str | None, default: tuple[str, ...]) -> tuple[str, ...]:
     if value is None:
         return default
     return tuple(item.strip() for item in value.split(",") if item.strip())
+
+
+def _flag(value: str | None) -> bool | None:
+    """True or False when the variable is set, None when it is not."""
+    if value is None or not value.strip():
+        return None
+    return value.strip().lower() in ("1", "true", "yes", "on")
 
 
 @dataclass(frozen=True)
@@ -59,12 +67,22 @@ class Settings:
 
     # Storage and model
     db_path: str = "data/state.db"
-    model_provider: str = "bedrock"  # "bedrock" or "scripted"
-    model_id: str = ""
+    # "bedrock", "openai_compatible" (a self-hosted server such as vLLM) or
+    # "scripted" (replays recorded replies, for tests and demos)
+    model_provider: str = "bedrock"
+    model_id: str = ""  # Bedrock model id, or the model name the server serves
     model_max_tokens: int = 16000
-    # Ask Bedrock to force a tool call (toolChoice "any"). Newer Claude models
-    # reject it, so it is off and the workflow asks again if no tool is called.
-    model_force_tool: bool = False
+    # Force a tool call. Unset means the provider's default: off for Bedrock
+    # (newer Claude models reject it) and on for a self-hosted server (vLLM
+    # supports it). When off, the workflow asks again if no tool is called.
+    model_force_tool: bool | None = None
+    # Self-hosted server: base URL including /v1, an optional key, a timeout in
+    # seconds, and JSON merged into every request (for example
+    # {"chat_template_kwargs": {"enable_thinking": false}, "temperature": 0.2}).
+    model_base_url: str = ""
+    model_api_key: str = ""
+    model_timeout_seconds: float = 120.0
+    model_request_extra: str = ""
     script_path: str = ""
 
     @classmethod
@@ -107,8 +125,13 @@ class Settings:
             model_provider=e.get("MODEL_PROVIDER", d.model_provider),
             model_id=e.get("MODEL_ID", d.model_id),
             model_max_tokens=int(e.get("MODEL_MAX_TOKENS", d.model_max_tokens)),
-            model_force_tool=e.get("MODEL_FORCE_TOOL", "").lower()
-            in ("1", "true", "yes"),
+            model_force_tool=_flag(e.get("MODEL_FORCE_TOOL")),
+            model_base_url=e.get("MODEL_BASE_URL", d.model_base_url).rstrip("/"),
+            model_api_key=e.get("MODEL_API_KEY", d.model_api_key),
+            model_timeout_seconds=float(
+                e.get("MODEL_TIMEOUT_SECONDS", d.model_timeout_seconds)
+            ),
+            model_request_extra=e.get("MODEL_REQUEST_EXTRA", d.model_request_extra),
             script_path=e.get("MODEL_SCRIPT_PATH", d.script_path),
         )
 
@@ -122,6 +145,13 @@ class Settings:
                 f"BOT_MAY_DEPLOY must not include {self.environments[-1]!r}, the last "
                 "environment: that deploy is always done by a person in GitLab"
             )
+        if self.model_request_extra:
+            try:
+                extra = json.loads(self.model_request_extra)
+            except ValueError:
+                extra = None
+            if not isinstance(extra, dict):
+                found.append("MODEL_REQUEST_EXTRA must be a JSON object")
         unknown = [e for e in self.bot_may_deploy if e not in self.environments]
         if unknown:
             found.append(f"BOT_MAY_DEPLOY names unknown environments: {unknown}")
@@ -147,6 +177,9 @@ class Settings:
         }
         if self.model_provider == "bedrock":
             required["MODEL_ID"] = self.model_id
+        if self.model_provider == "openai_compatible":
+            required["MODEL_ID"] = self.model_id
+            required["MODEL_BASE_URL"] = self.model_base_url
         if self.model_provider == "scripted":
             required["MODEL_SCRIPT_PATH"] = self.script_path
         return [name for name, value in required.items() if not value]

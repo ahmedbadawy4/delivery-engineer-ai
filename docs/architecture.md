@@ -35,7 +35,7 @@ flowchart TB
     end
 
     jira["Jira"]
-    llm["LLM provider,<br/>or a self-hosted model<br/>(planned)"]
+    llm["LLM provider,<br/>or a self-hosted model"]
 
     subgraph gitlab["GitLab project"]
         direction LR
@@ -69,7 +69,7 @@ flowchart TB
 | HTTP endpoints | Verify the Slack signature or the GitLab secret, drop repeated deliveries, answer 200 at once and hand the work to a background task | `src/delivery_agent/server.py`, `security.py` |
 | Workflow | The state machine. Every step is code. The model is asked only for text and for a tool call | `workflow.py` |
 | Change guard | Checks what the model proposes before anything is committed: protected paths, path rules, number and size of files, create or update against what exists | `guard.py` |
-| Model adapter | One interface, two implementations today: Amazon Bedrock Converse and a scripted model that replays recorded replies. A third, for a self-hosted open-weight model behind an OpenAI-compatible endpoint, is planned and not written: see [private-model.md](private-model.md) | `model.py` |
+| Model adapter | One interface, two implementations today: Amazon Bedrock Converse and a scripted model that replays recorded replies. A third calls a self-hosted open-weight model behind an OpenAI-compatible endpoint, such as vLLM: see [private-model.md](private-model.md) | `model.py`, `selfhosted.py` |
 | State | One record per Slack thread: ticket, branch, merge request, merged commits, attempts, environments reached | `store.py` |
 | Clients | Small clients for the Slack, Jira and GitLab APIs, with retries on 429 and, for reads, on 5xx | `clients/` |
 | Fakes | Stand-ins for Slack, Jira and GitLab used by the tests, so a whole story runs on one machine | `src/delivery_agent_fakes/` |
@@ -239,6 +239,12 @@ sender check; GitLab's signed webhooks (newer versions) are not implemented.
 | `MAX_CLARIFY_ROUNDS` | 3 | Question rounds at intake |
 | `MAX_REPAIR_ATTEMPTS` | 2 | Fix attempts per merge request |
 | `MAX_TOOL_TURNS` | 8 | Model tool turns per authoring or repair step |
+| `MODEL_PROVIDER` | `bedrock` | `bedrock`, `openai_compatible` (a self-hosted server) or `scripted` (recorded replies, for tests) |
+| `MODEL_ID` | empty | Bedrock model id, or the model name the self-hosted server serves |
+| `MODEL_BASE_URL`, `MODEL_API_KEY` | empty | Self-hosted server address (including `/v1`) and optional key |
+| `MODEL_REQUEST_EXTRA` | empty | JSON merged into every self-hosted request, for example `{"temperature": 0.2}` |
+| `MODEL_FORCE_TOOL` | unset | Force a tool call. Unset means off for Bedrock and on for a self-hosted server |
+| `MODEL_MAX_TOKENS`, `MODEL_TIMEOUT_SECONDS` | 16000, 120 | Reply length limit, and the wait for a self-hosted reply |
 | `JIRA_TRANSITION_STARTED`, `JIRA_TRANSITION_DONE` | `In Progress`, `Done` | Transition names. Empty means "leave the ticket where it is" |
 
 ## 8. Limits of this skeleton

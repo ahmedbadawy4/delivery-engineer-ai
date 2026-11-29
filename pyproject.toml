@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Reference agent that turns a chat request into a Jira ticket, a GitLab merge request and a pipeline deploy"
 readme = "README.md"
 requires-python = ">=3.12"
-license = "LicenseRef-Proprietary"
+license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Ahmed Badawy" }]
 dependencies = [
@@ -38,3 +38,6 @@ extend-exclude = ["sample-app"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
