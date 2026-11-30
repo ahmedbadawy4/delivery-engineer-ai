@@ -1,0 +1,33 @@
+version: 2
+updates:
+  # Add a github-actions entry here when you add a workflow under .github/workflows.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      pip:
+        patterns:
+          - "*"
+  - package-ecosystem: pip
+    directory: /sample-app
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      sample-app-pip:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /sample-app
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      sample-app-docker:
+        patterns:
+          - "*"
