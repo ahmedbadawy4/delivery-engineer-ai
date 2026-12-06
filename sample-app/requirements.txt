@@ -1,2 +1,2 @@
-starlette>=1,<2
-uvicorn>=0.30
+starlette>=1.10.0,<2
+uvicorn>=0.55.0
