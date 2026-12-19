@@ -104,4 +104,4 @@ and `delivery-engineer-ai check-config` tells you what is missing or unsafe.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). This is shared as an idea for learning and study.
+Copyright 2026 Ahmed Badawy. Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only). You may use, change and share it under those terms, and if you run a changed version as a network service you must offer its source to the users of that service. See [LICENSE](LICENSE). This is shared as an idea for learning and study.
