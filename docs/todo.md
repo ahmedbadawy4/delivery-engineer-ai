@@ -22,8 +22,9 @@ before anyone relies on them.
 - [ ] Decide which model provider is allowed to see the company's code, and get
       that agreed with whoever owns data and security rules. The agent sends
       file contents and pipeline logs to the model.
-- [ ] Check the license. This repository is MIT-licensed, so a company may use
-      it. Confirm that the company's own rules on open-source code allow that.
+- [ ] Check the license. This repository is AGPL-3.0-licensed, and many
+      companies do not allow AGPL code. Confirm that the company's own rules on
+      open-source code allow it.
 - [ ] Decide where the company's version lives. It belongs in the company's own
       repository and under the company's own rules. This repository stays the
       general idea. Before moving any code or text either way, read the
